@@ -1,19 +1,10 @@
-# Aurum Barber Lounge — Service Booking Management
+# Feyy Barber Lounge — Service Booking Management
 
 Proyek UAS **Pemrograman Web 1** · Paket D · No. Absen 6
 **Tema:** Service Booking Management · **Studi kasus:** Barbershop
 
-Aplikasi pemesanan layanan barbershop untuk memilih jenis potongan rambut, menentukan jadwal, memilih barber, dan mencatat pemesanan pelanggan. Dibuat dengan **HTML5, CSS3, JavaScript, dan jQuery**, tanpa backend. Data disimpan di **localStorage** browser.
-
-> Nama / NIM: _isi di sini_  ·  Link website: _isi setelah publish_  ·  Link video: _isi di sini_
-
----
 
 ## 1. Cara Menjalankan
-
-1. Ekstrak folder `barbershop-booking`.
-2. Buka `index.html` dengan browser (klik dua kali), **atau** pakai ekstensi **Live Server** di VS Code (klik kanan `index.html` → *Open with Live Server*).
-3. Tidak perlu internet kecuali untuk font Google (jQuery sudah disertakan di `js/vendor/`).
 
 **Publish gratis (GitHub Pages):** upload semua isi folder ke repository GitHub → *Settings* → *Pages* → *Source: Deploy from a branch* → pilih `main` / `root` → Save. Link akan berbentuk `https://username.github.io/nama-repo/`.
 
