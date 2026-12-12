@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<!-- =====================================================================
+     index.html — HALAMAN BERANDA & KATALOG LAYANAN
+     Berisi: hero, keunggulan, katalog layanan (filter jQuery),
+     daftar barber (modal detail jQuery), cara booking, promo, footer.
+     ===================================================================== -->
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Feyy Barber Lounge - booking potong rambut, pilih barber, dan jadwal secara online.">
+  <!-- >>> KUSTOMISASI: judul tab browser -->
+  <title>Feyy Barber Lounge | Beranda</title>
+
+  <!-- Ikon tab browser (favicon). >>> KUSTOMISASI: ganti images/logo.png -->
+  <link rel="icon" href="images/logo.png">
+
+  <!-- Font dari Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- File CSS utama -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<!-- data-halaman dipakai main.js untuk menandai menu yang aktif -->
+<body data-halaman="beranda">
+
+  <!-- ===================== HEADER & NAVIGASI ===================== -->
+  <header class="header-situs">
+    <div class="kontainer header-isi">
+      <!-- >>> KUSTOMISASI LOGO: ganti file images/logo.png & teks nama -->
+      <a href="index.html" class="logo">
+        <img src="images/logo1.png" alt="Logo Feyy Barber Lounge" width="44" height="44">
+        <span class="logo-teks">Feyy<small>Barber Lounge</small></span>
+      </a>
+
+      <!-- Tombol hamburger (muncul di layar kecil) -->
+      <button class="tombol-menu" aria-label="Buka menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-menu" aria-label="Navigasi utama">
+        <ul>
+          <li><a href="index.html" data-nav="beranda">Beranda</a></li>
+          <li><a href="index.html#katalog">Layanan</a></li>
+          <li><a href="index.html#barber">Barber</a></li>
+          <li><a href="riwayat.html" data-nav="riwayat">Riwayat</a></li>
+          <li><a href="booking.html" data-nav="booking" class="tombol tombol-emas tombol-kecil">Booking Sekarang</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" id="beranda">
+      <div class="kontainer hero-isi">
+        <div class="hero-teks">
+          <p class="status-toko">● Memuat status toko…</p>
+          <!-- >>> KUSTOMISASI: judul & teks utama hero -->
+          <h1>Potongan Presisi,<br><em>Gaya yang Berkelas.</em></h1>
+          <p class="hero-sub">
+            Pilih gaya rambut, tentukan barber favorit, dan amankan jadwal Anda
+            dalam hitungan detik — tanpa antre, tanpa ribet.
+          </p>
+          <div class="hero-aksi">
+            <a href="booking.html" class="tombol tombol-emas">Booking Sekarang</a>
+            <a href="#katalog" class="tombol tombol-garis">Lihat Layanan</a>
+          </div>
+          <!-- Angka statistik diisi otomatis oleh index.js -->
+          <ul class="hero-statistik">
+            <li><strong id="stat-layanan">0</strong><span>Layanan</span></li>
+            <li><strong id="stat-barber">0</strong><span>Barber Ahli</span></li>
+            <li><strong id="stat-rating">0</strong><span>Rata-rata Rating</span></li>
+          </ul>
+        </div>
+        <figure class="hero-gambar">
+          <!-- >>> KUSTOMISASI FOTO HERO: timpa images/hero.jpg (rasio potret ±4:5) -->
+          <img src="images/hero1.jpg" alt="Suasana Feyy Barber Lounge">
+          <figcaption class="hero-lencana">
+            <span>Sejak</span><strong>2016</strong>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===================== KEUNGGULAN ===================== -->
+    <section class="keunggulan" aria-label="Keunggulan kami">
+      <div class="kontainer keunggulan-grid">
+        <article class="keunggulan-item">
+          <span class="keunggulan-ikon">✂</span>
+          <h3>Barber Bersertifikat</h3>
+          <p>Ditangani barber berpengalaman dengan spesialisasi masing-masing.</p>
+        </article>
+        <article class="keunggulan-item">
+          <span class="keunggulan-ikon">◷</span>
+          <h3>Tanpa Antre</h3>
+          <p>Jadwal dikunci saat booking, slot yang terisi otomatis tidak bisa dipilih.</p>
+        </article>
+        <article class="keunggulan-item">
+          <span class="keunggulan-ikon">❖</span>
+          <h3>Produk Premium</h3>
+          <p>Pomade, shaving cream, dan perawatan rambut dari brand pilihan.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== KATALOG LAYANAN ===================== -->
+    <section class="bagian" id="katalog">
+      <div class="kontainer">
+        <header class="judul-bagian">
+          <p class="label-atas">Katalog Layanan</p>
+          <h2>Pilih Gaya Terbaik Anda</h2>
+          <p>Klik kategori untuk memfilter layanan. Tombol <strong>Pesan</strong> akan langsung membawa layanan ke form booking.</p>
+        </header>
+
+        <!-- Tombol filter: data-filter dibaca oleh jQuery di index.js -->
+        <div class="filter-kategori" role="group" aria-label="Filter kategori layanan">
+          <button class="tombol-filter aktif" data-filter="semua">Semua</button>
+          <button class="tombol-filter" data-filter="potong">Potong Rambut</button>
+          <button class="tombol-filter" data-filter="jenggot">Jenggot &amp; Cukur</button>
+          <button class="tombol-filter" data-filter="perawatan">Perawatan</button>
+          <button class="tombol-filter" data-filter="paket">Paket</button>
+        </div>
+
+        <!-- Kartu layanan dibuat otomatis oleh JavaScript (DOM) dari dataLayanan -->
+        <div class="grid-layanan" id="grid-layanan"></div>
+      </div>
+    </section>
+
+    <!-- ===================== DAFTAR BARBER ===================== -->
+    <section class="bagian bagian-gelap" id="barber">
+      <div class="kontainer">
+        <header class="judul-bagian">
+          <p class="label-atas">Tim Kami</p>
+          <h2>Barber Pilihan Anda</h2>
+          <p>Klik kartu barber untuk melihat profil lengkap, spesialisasi, dan hari libur.</p>
+        </header>
+        <!-- Kartu barber dibuat otomatis oleh JavaScript dari dataBarber -->
+        <div class="grid-barber" id="grid-barber"></div>
+      </div>
+    </section>
+
+    <!-- ===================== CARA BOOKING ===================== -->
+    <section class="bagian" id="cara-booking">
+      <div class="kontainer">
+        <header class="judul-bagian">
+          <p class="label-atas">Mudah &amp; Cepat</p>
+          <h2>Cara Booking</h2>
+        </header>
+        <ol class="langkah">
+          <li><span>01</span><h3>Pilih Layanan</h3><p>Pilih satu atau beberapa layanan sekaligus.</p></li>
+          <li><span>02</span><h3>Pilih Barber</h3><p>Lihat spesialisasi &amp; rating sebelum memilih.</p></li>
+          <li><span>03</span><h3>Tentukan Jadwal</h3><p>Pilih tanggal dan jam yang masih tersedia.</p></li>
+          <li><span>04</span><h3>Datang &amp; Tampil Keren</h3><p>Tunjukkan kode booking saat datang.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== PROMO ===================== -->
+    <section class="bagian bagian-krem" id="promo">
+      <div class="kontainer">
+        <header class="judul-bagian">
+          <p class="label-atas">Penawaran Spesial</p>
+          <h2>Kode Promo Aktif</h2>
+          <p>Klik kode untuk menyalin, lalu masukkan di halaman booking.</p>
+        </header>
+        <!-- Kartu promo dibuat otomatis dari dataPromo -->
+        <div class="grid-promo" id="grid-promo"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== MODAL DETAIL BARBER (jQuery) ===================== -->
+  <div class="modal-latar" id="modal-barber" role="dialog" aria-modal="true" aria-labelledby="modal-nama">
+    <article class="modal-kotak">
+      <button class="modal-tutup" aria-label="Tutup">×</button>
+      <div class="modal-isi" id="modal-isi-barber"><!-- diisi oleh index.js --></div>
+    </article>
+  </div>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer-situs">
+    <div class="kontainer footer-grid">
+      <section>
+        <h3 class="footer-logo">Feyy <em>Barber Lounge</em></h3>
+        <p data-info="slogan">Crafted Cuts for the Modern Gentleman</p>
+        <p class="status-toko"></p>
+      </section>
+      <section>
+        <h4>Kunjungi Kami</h4>
+        <!-- Teks di bawah otomatis diisi dari infoToko (js/data.js) -->
+        <address>
+          <span data-info="alamat">Alamat toko</span><br>
+          WA: <span data-info="whatsapp">-</span><br>
+          IG: <span data-info="instagram">-</span>
+        </address>
+      </section>
+      <section>
+        <h4>Jam Operasional</h4>
+        <p>Setiap hari, 10.00 – 21.00 WIB<br>Barber libur bergantian</p>
+      </section>
+      <nav aria-label="Navigasi footer">
+        <h4>Menu</h4>
+        <ul>
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="booking.html">Booking</a></li>
+          <li><a href="riwayat.html">Riwayat Pesanan</a></li>
+        </ul>
+      </nav>
+    </div>
+    <!-- >>> KUSTOMISASI: ganti dengan nama & NIM Anda -->
+    <p class="footer-bawah">© <span id="tahun">2026</span> Feyy Barber Lounge · UAS Pemrograman Web 1 · Farisa Nuria Trisnawati – 241091700184</p>
+  </footer>
+
+  <button id="tombol-atas" aria-label="Kembali ke atas">↑</button>
+
+  <!-- ===================== SCRIPT =====================
+       Urutan penting: jQuery -> data -> main -> script halaman -->
+  <script src="js/vendor/jquery.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>

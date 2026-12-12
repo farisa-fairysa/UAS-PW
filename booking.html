@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<!-- =====================================================================
+     booking.html — HALAMAN FORM PEMESANAN
+     Berisi: data pelanggan, pilih layanan, pilih barber, pilih tanggal
+     & jam (cek ketersediaan), kode promo, ringkasan harga otomatis.
+     ===================================================================== -->
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Form booking Feyy Barber Lounge.">
+  <title>Feyy Barber Lounge | Booking</title>
+  <link rel="icon" href="images/logo1png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body data-halaman="booking">
+
+  <!-- ===================== HEADER & NAVIGASI ===================== -->
+  <header class="header-situs">
+    <div class="kontainer header-isi">
+      <a href="index.html" class="logo">
+        <img src="images/logo1.png" alt="Logo Feyy Barber Lounge" width="44" height="44">
+        <span class="logo-teks">Feyy<small>Barber Lounge</small></span>
+      </a>
+      <button class="tombol-menu" aria-label="Buka menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-menu" aria-label="Navigasi utama">
+        <ul>
+          <li><a href="index.html" data-nav="beranda">Beranda</a></li>
+          <li><a href="index.html#katalog">Layanan</a></li>
+          <li><a href="index.html#barber">Barber</a></li>
+          <li><a href="riwayat.html" data-nav="riwayat">Riwayat</a></li>
+          <li><a href="booking.html" data-nav="booking" class="tombol tombol-emas tombol-kecil">Booking Sekarang</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Judul halaman -->
+    <section class="judul-halaman">
+      <div class="kontainer">
+        <p class="label-atas">Reservasi Online</p>
+        <h1>Booking Jadwal Anda</h1>
+        <p>Lengkapi 4 langkah di bawah. Total harga dihitung otomatis.</p>
+        <!-- Progress bar: lebarnya dianimasikan oleh jQuery -->
+        <div class="progres" aria-label="Kelengkapan form">
+          <div class="progres-isi" id="progres-isi"></div>
+        </div>
+        <p class="progres-teks"><span id="progres-teks">0</span>% form terisi</p>
+      </div>
+    </section>
+
+    <section class="bagian bagian-form">
+      <div class="kontainer tata-booking">
+
+        <!-- ===================== FORM BOOKING ===================== -->
+        <!-- novalidate: validasi bawaan browser dimatikan, diganti validasi JavaScript -->
+        <form id="form-booking" class="form-booking" novalidate>
+
+          <!-- LANGKAH 1: DATA PELANGGAN -->
+          <fieldset class="langkah-form">
+            <legend><span>1</span> Data Pelanggan</legend>
+            <div class="grup-input">
+              <label for="nama">Nama Lengkap <abbr title="wajib">*</abbr></label>
+              <input type="text" id="nama" name="nama" placeholder="Contoh: Andi Saputra" autocomplete="name">
+              <p class="pesan-error" id="error-nama"></p>
+            </div>
+            <div class="grup-input">
+              <label for="whatsapp">Nomor WhatsApp <abbr title="wajib">*</abbr></label>
+              <input type="tel" id="whatsapp" name="whatsapp" placeholder="Contoh: 081234567890" inputmode="numeric" autocomplete="tel">
+              <p class="pesan-error" id="error-whatsapp"></p>
+            </div>
+            <div class="grup-input grup-penuh">
+              <label for="catatan">Catatan untuk Barber <span class="opsional">(opsional)</span></label>
+              <textarea id="catatan" name="catatan" rows="2" maxlength="200" placeholder="Contoh: bagian atas jangan terlalu pendek"></textarea>
+            </div>
+          </fieldset>
+
+          <!-- LANGKAH 2: PILIH LAYANAN -->
+          <fieldset class="langkah-form">
+            <legend><span>2</span> Pilih Layanan <small>(boleh lebih dari satu)</small></legend>
+            <!-- Daftar checkbox layanan dibuat oleh booking.js -->
+            <div class="pilihan-layanan" id="pilihan-layanan"></div>
+            <p class="pesan-error" id="error-layanan"></p>
+          </fieldset>
+
+          <!-- LANGKAH 3: PILIH BARBER -->
+          <fieldset class="langkah-form">
+            <legend><span>3</span> Pilih Barber</legend>
+            <!-- Daftar radio barber dibuat oleh booking.js -->
+            <div class="pilihan-barber" id="pilihan-barber"></div>
+            <p class="pesan-error" id="error-barber"></p>
+          </fieldset>
+
+          <!-- LANGKAH 4: TANGGAL & JAM -->
+          <fieldset class="langkah-form">
+            <legend><span>4</span> Tanggal &amp; Jam</legend>
+            <div class="grup-input">
+              <label for="tanggal">Tanggal Kedatangan <abbr title="wajib">*</abbr></label>
+              <input type="date" id="tanggal" name="tanggal">
+              <p class="pesan-error" id="error-tanggal"></p>
+            </div>
+            <div class="grup-input grup-penuh">
+              <p class="label-palsu">Jam Tersedia <abbr title="wajib">*</abbr></p>
+              <p class="info-slot" id="info-slot">Pilih barber dan tanggal terlebih dahulu untuk melihat jam yang tersedia.</p>
+              <!-- Tombol jam dibuat oleh booking.js -->
+              <div class="pilihan-jam" id="pilihan-jam"></div>
+              <ul class="legenda-slot">
+                <li><i class="kotak tersedia"></i> Tersedia</li>
+                <li><i class="kotak terisi"></i> Terisi / lewat</li>
+                <li><i class="kotak dipilih"></i> Dipilih</li>
+              </ul>
+              <p class="pesan-error" id="error-jam"></p>
+            </div>
+          </fieldset>
+
+          <!-- KODE PROMO -->
+          <fieldset class="langkah-form">
+            <legend><span>%</span> Kode Promo <small>(opsional)</small></legend>
+            <div class="grup-promo">
+              <input type="text" id="kode-promo" placeholder="Contoh: AURUM10" autocomplete="off">
+              <button type="button" class="tombol tombol-garis-gelap" id="tombol-promo">Pakai</button>
+            </div>
+            <p class="pesan-promo" id="pesan-promo"></p>
+          </fieldset>
+        </form>
+
+        <!-- ===================== RINGKASAN (SIDEBAR) ===================== -->
+        <aside class="ringkasan" aria-label="Ringkasan pesanan">
+          <div class="ringkasan-kotak">
+            <h2>Ringkasan Pesanan</h2>
+            <dl class="ringkasan-info">
+              <dt>Barber</dt><dd id="ring-barber">-</dd>
+              <dt>Jadwal</dt><dd id="ring-jadwal">-</dd>
+              <dt>Durasi</dt><dd id="ring-durasi">-</dd>
+            </dl>
+            <ul class="ringkasan-layanan" id="ring-layanan">
+              <li class="kosong">Belum ada layanan dipilih</li>
+            </ul>
+            <dl class="ringkasan-harga">
+              <dt>Subtotal</dt><dd id="ring-subtotal">Rp0</dd>
+              <dt>Biaya level barber</dt><dd id="ring-biaya-barber">Rp0</dd>
+              <dt>Diskon</dt><dd id="ring-diskon">-Rp0</dd>
+              <dt class="total">Total</dt><dd class="total" id="ring-total">Rp0</dd>
+            </dl>
+            <!-- form="form-booking": tombol ini tetap mengirim form walau letaknya di luar <form> -->
+            <button type="submit" form="form-booking" class="tombol tombol-emas tombol-penuh">Konfirmasi Booking</button>
+            <button type="button" class="tombol tombol-teks tombol-penuh" id="tombol-reset">Kosongkan Form</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== MODAL SUKSES + STRUK ===================== -->
+  <div class="modal-latar" id="modal-sukses" role="dialog" aria-modal="true" aria-labelledby="judul-sukses">
+    <article class="modal-kotak modal-sempit">
+      <button class="modal-tutup" aria-label="Tutup">×</button>
+      <div class="sukses-ikon">✓</div>
+      <h2 id="judul-sukses">Booking Berhasil!</h2>
+      <p class="tengah">Simpan kode booking berikut dan tunjukkan saat datang.</p>
+      <div id="isi-struk"><!-- diisi oleh booking.js --></div>
+      <div class="modal-aksi">
+        <button type="button" class="tombol tombol-garis-gelap" id="tombol-cetak">Cetak Struk</button>
+        <a href="riwayat.html" class="tombol tombol-emas">Lihat Riwayat</a>
+      </div>
+    </article>
+  </div>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer-situs">
+    <div class="kontainer footer-grid">
+      <section>
+        <h3 class="footer-logo">Feyy <em>Barber Lounge</em></h3>
+        <p data-info="slogan">Crafted Cuts for the Modern Gentleman</p>
+        <p class="status-toko"></p>
+      </section>
+      <section>
+        <h4>Kunjungi Kami</h4>
+        <address>
+          <span data-info="alamat">Alamat toko</span><br>
+          WA: <span data-info="whatsapp">-</span><br>
+          IG: <span data-info="instagram">-</span>
+        </address>
+      </section>
+      <section>
+        <h4>Jam Operasional</h4>
+        <p>Setiap hari, 10.00 – 21.00 WIB<br>Barber libur bergantian</p>
+      </section>
+      <nav aria-label="Navigasi footer">
+        <h4>Menu</h4>
+        <ul>
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="booking.html">Booking</a></li>
+          <li><a href="riwayat.html">Riwayat Pesanan</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="footer-bawah">© <span id="tahun">2026</span> Feyy Barber Lounge · UAS Pemrograman Web 1 · Farisa Nuria Trisnawati – 241091700184</p>
+  </footer>
+
+  <button id="tombol-atas" aria-label="Kembali ke atas">↑</button>
+
+  <script src="js/vendor/jquery.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/booking.js"></script>
+</body>
+</html>
